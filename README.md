@@ -38,6 +38,8 @@ npm run build        # genera dist/
 Online il pannello usa il flusso editoriale (`publish_mode: editorial_workflow`): Bozza → In revisione → Pronta → Pubblica.
 Solo «Pubblica» aggiorna `main` e quindi il sito. In locale (`npm run cms`) invece si salva direttamente sui file.
 
+Se l'anteprima di una bozza fallisce con «git ref pull/N/head does not exist», Netlify è partito prima che GitHub finisse di creare la pull request: basta *Retry deploy* in Netlify, o salvare di nuovo la bozza.
+
 ## Pubblicazione sul dominio del cliente (consigliato: Netlify)
 
 1. **Repo**: crea il repository su GitHub e fai push. Il nome deve coincidere con `backend.repo` in `public/admin/config.yml` (ora `mariansandurdesign/casadelcieco-sito`).
