@@ -34,7 +34,7 @@ const docs = (d.documents ?? []).map((doc) => ({ ...doc, ext: doc.file.split('.'
 const showContacts = d.show_contacts ?? true;
 const hasAside = toc.length > 1 || related.length > 1;
 ---
-<Layout title={d.title} description={d.intro}>
+<Layout title={d.title} description={d.intro} section={d.section}>
   <main id="contenuto">
     <section class="wrap narrow page-head">
       {d.section && <p class="eyebrow"><a href="/">Home</a> · {d.section}</p>}

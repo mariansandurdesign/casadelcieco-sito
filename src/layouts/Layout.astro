@@ -5,8 +5,8 @@ import '../styles/global.css';
 import header from '../data/header.json';
 import footer from '../data/footer.json';
 
-interface Props { title: string; description?: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description?: string; section?: string }
+const { title, description, section } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (url: string) => (url.replace(/\/$/, '') || '/') === path;
 ---
@@ -33,7 +33,7 @@ const isCurrent = (url: string) => (url.replace(/\/$/, '') || '/') === path;
       </a>
       <nav aria-label="Principale" class="main-nav">
         {header.menu.map((m) => (
-          <a href={m.url} aria-current={isCurrent(m.url) ? 'page' : undefined}>{m.label}</a>
+          <a href={m.url} aria-current={isCurrent(m.url) ? 'page' : m.label === section ? 'true' : undefined}>{m.label}</a>
         ))}
       </nav>
       <div class="a11y-tools">

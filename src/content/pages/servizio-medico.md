@@ -1,7 +1,7 @@
 ---
 title: Servizio medico
-section: Accoglienza
-order: 2
+section: Servizi
+order: 1
 intro: Nelle Residenze Socio-Assistenziali, dove è forte la componente
   sanitaria, è prevista la figura del medico.
 show_contacts: true

@@ -59,6 +59,21 @@ Consiglio: prima pubblica su `nuovo.casadelcieco.org` (un CNAME in più), fai ap
 - **Hosting attuale del cliente (FTP/cPanel)**: `npm run build` e carica il contenuto di `dist/` nella root. Funziona, ma il pannello non ripubblica da solo: serve una GitHub Action che dopo ogni commit compili e carichi via FTP.
 
 ## Da completare
-- Migrare le altre pagine del vecchio sito in `src/content/pages/` e aggiungere i redirect in `public/_redirects`.
-- Caricare le foto reali (campo *Immagine principale*: ricordare il testo alternativo).
-- Link di footer (Note legali, Cookie policy, Dichiarazione di accessibilità) in `src/data/footer.json`.
+
+Da verificare con il cliente:
+
+- **Note legali, cookie policy, accessibilità**: testi precompilati, da far approvare. Nel vecchio sito le note legali citavano per errore l'«Azienda Ospedaliera Sant'Antonio Abate».
+- Manca un'informativa privacy: non c'era nemmeno sul vecchio sito.
+- **Testi non aggiornati**, migrati così com'erano: Turismo (fermo al 2017), regole di accesso 2018, piano organizzativo 2021. In più punti si legge ancora «ONLUS» invece di «ETS».
+- Il CAP nella sezione «Accesso civico» era 23862: corretto in 23826 come nel resto del sito.
+
+Documenti già irraggiungibili sul vecchio sito (servono i file dal cliente):
+
+- Bilancio sociale 2018, Contratto Insieme per te 2017, Progetto di animazione 2019, Gestione del progetto di animazione e allegato 3, Relazione sul piano di miglioramento 2023
+
+Documenti non migrati di proposito:
+
+- 3 video WMV (non si vedono nei browser: meglio YouTube), 9 foto dell'inaugurazione 2014 e altre immagini sciolte
+- Documenti organizzativi 2017 e altri file Word superati, calendari visite 2022, moduli Covid 2020-2021, giornalino febbraio-maggio 2014 (.doc)
+
+Da fare: foto in alta risoluzione (quelle attuali sono larghe circa 700 px).

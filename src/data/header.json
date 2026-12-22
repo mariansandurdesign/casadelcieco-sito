@@ -4,24 +4,32 @@
   "subtitle": "Fondazione Mons. Edoardo Gilardi",
   "menu": [
     {
-      "label": "Home",
-      "url": "/"
+      "label": "La Fondazione",
+      "url": "/la-nostra-storia"
     },
     {
       "label": "Accoglienza",
       "url": "/pratiche-per-laccoglienza"
     },
     {
-      "label": "Servizio medico",
+      "label": "Servizi",
       "url": "/servizio-medico"
     },
     {
-      "label": "Bilancio sociale",
-      "url": "/bilancio-sociale"
+      "label": "San Calocero",
+      "url": "/labbazia-di-san-calocero"
     },
     {
-      "label": "URP e reclami",
-      "url": "/urp"
+      "label": "Trasparenza",
+      "url": "/amministrazione-trasparente"
+    },
+    {
+      "label": "News",
+      "url": "/progetti-ed-eventi"
+    },
+    {
+      "label": "Contatti",
+      "url": "/dove-siamo"
     }
   ],
   "show_text_size": true,
