@@ -25,7 +25,7 @@ collections:
     summary: "{{title}}"
     fields:
       - { label: Titolo, name: title, widget: string }
-      - { label: Sezione, name: section, widget: string, required: false, hint: "Le pagine con la stessa sezione si collegano tra loro nella colonna laterale." }
+      - { label: Sezione, name: section, widget: string, required: false, hint: "Le pagine con la stessa sezione si collegano tra loro. Se il nome è uguale a una voce di menu, quella voce resta evidenziata." }
       - { label: Ordine nella sezione, name: order, widget: number, required: false, value_type: int }
       - { label: Introduzione, name: intro, widget: text, required: false }
       - label: Immagine principale

@@ -1,6 +1,7 @@
 ---
 title: Bilancio sociale
 section: La Fondazione
+order: 3
 intro: I bilanci sociali della Fondazione, redatti secondo le Linee guida per la redazione del bilancio sociale degli Enti del Terzo settore (D.M. 4 luglio 2019).
 documents:
   - title: Bilancio sociale – anno 2025

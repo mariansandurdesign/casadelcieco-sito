@@ -39,14 +39,14 @@ img { max-width: 100%; height: auto; }
 
 /* Header */
 .site-header { border-bottom: 1px solid var(--line); }
-.header-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 1.1rem; }
+.header-row { max-width: 82rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding-block: 1.1rem; }
 .brand { display: flex; gap: .9rem; align-items: center; text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
 .brand img { width: 3.75rem; height: auto; }
 html.hc .brand img { background: #fff; border-radius: .5rem; padding: .2rem; }
 .brand small { display: block; font-family: var(--sans); font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-.main-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; font-size: 1rem; font-weight: 600; }
+.main-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; font-size: 1rem; font-weight: 600; }
 .main-nav a { color: var(--ink); text-decoration: none; padding-block: .6rem; }
-.main-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.main-nav a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .a11y-tools { display: flex; gap: .5rem; }
 .round { min-width: 2.75rem; min-height: 2.75rem; border: 1px solid var(--line-strong); background: transparent; color: var(--ink); border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
 .round[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -81,7 +81,8 @@ h1 { margin: 0 0 1.25rem; font-family: var(--serif); font-weight: 500; font-size
   float: left; font-family: var(--serif); font-size: 4.5rem; line-height: .85; padding: .4rem .6rem 0 0; color: var(--brand);
 }
 .prose ul, .prose ol { margin: 0 0 1.75rem; padding: 0; list-style: none; border-top: 1px solid var(--line); counter-reset: item; }
-.prose li { padding: .75rem 0; border-bottom: 1px solid var(--line); display: flex; gap: 1rem; }
+.prose li { position: relative; padding: .75rem 0 .75rem 2.25rem; border-bottom: 1px solid var(--line); }
+.prose li::before { position: absolute; left: 0; }
 .prose ul li::before { content: "—"; color: var(--accent); }
 .prose ol li::before { counter-increment: item; content: counter(item, decimal-leading-zero); font-family: var(--serif); color: var(--accent); min-width: 1.75rem; }
 .prose blockquote { margin: 0 0 2rem; padding: 1.75rem 2rem; background: var(--soft); border-radius: 4px; font-family: var(--serif); font-size: 1.45rem; line-height: 1.45; }

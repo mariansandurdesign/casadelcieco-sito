@@ -12,8 +12,16 @@ documents:
     file: /uploads/allegato-domanda-ingresso-2026.pdf
   - title: Domanda unica inserimento Regione Lombardia
     file: /uploads/domanda-unica-inserimento-regione-lombardia.pdf
+  - title: Contratto di ingresso accreditati 2026
+    file: /uploads/documenti/contratto-di-ingresso-accreditati-2026.pdf
+  - title: Corredo e documenti uomini
+    file: /uploads/documenti/corredo-e-documenti-uomini.doc
+  - title: Corredo e documenti donne
+    file: /uploads/documenti/corredo-e-documenti-donne.doc
 show_contacts: true
 ---
+
+Questa pagina riguarda i 60 posti accreditati, con intervento regionale. Per i ricoveri privati vedi [Ingressi in posti autorizzati](/posti-autorizzati).
 
 ## La procedura
 

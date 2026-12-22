@@ -1,7 +1,7 @@
 ---
 title: Ufficio Relazioni con il Pubblico
 section: Accoglienza
-order: 3
+order: 6
 intro: Gli uffici di segreteria sono il punto a cui rivolgersi per chiarimenti sui servizi e sulle attività della RSA, e per presentare un reclamo.
 show_contacts: true
 ---
