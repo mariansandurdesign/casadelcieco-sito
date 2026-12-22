@@ -1,0 +1,29 @@
+{
+  "logo": "/uploads/logo.png",
+  "name": "Casa del Cieco",
+  "subtitle": "Fondazione Mons. Edoardo Gilardi",
+  "menu": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Accoglienza",
+      "url": "/pratiche-per-laccoglienza"
+    },
+    {
+      "label": "Servizio medico",
+      "url": "/servizio-medico"
+    },
+    {
+      "label": "Bilancio sociale",
+      "url": "/bilancio-sociale"
+    },
+    {
+      "label": "URP e reclami",
+      "url": "/urp"
+    }
+  ],
+  "show_text_size": true,
+  "show_contrast": true
+}

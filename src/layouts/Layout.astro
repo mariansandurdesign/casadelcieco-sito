@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/public-sans';
+import '../styles/global.css';
+import header from '../data/header.json';
+import footer from '../data/footer.json';
+
+interface Props { title: string; description?: string }
+const { title, description } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (url: string) => (url.replace(/\/$/, '') || '/') === path;
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} · {header.name}</title>
+  {description && <meta name="description" content={description}>}
+  <link rel="icon" href={header.logo}>
+  <script is:inline>
+    // Applica subito le preferenze salvate, per evitare il lampeggio.
+    ['big', 'hc'].forEach(function (k) { if (localStorage.getItem(k) === '1') document.documentElement.classList.add(k); });
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai ai contenuti</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="/">
+        <img src={header.logo} alt="" width="60" height="57">
+        <span>{header.name}<small>{header.subtitle}</small></span>
+      </a>
+      <nav aria-label="Principale" class="main-nav">
+        {header.menu.map((m) => (
+          <a href={m.url} aria-current={isCurrent(m.url) ? 'page' : undefined}>{m.label}</a>
+        ))}
+      </nav>
+      <div class="a11y-tools">
+        {header.show_text_size && <button type="button" class="round" data-toggle="big" aria-label="Testo più grande">Aa</button>}
+        {header.show_contrast && (
+          <button type="button" class="round" data-toggle="hc" aria-label="Alto contrasto">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg>
+          </button>
+        )}
+      </div>
+    </div>
+  </header>
+
+  <slot />
+
+  {footer.quote && (
+    <section class="closing">
+      <div class="wrap narrow">
+        <p>{footer.quote}</p>
+        {footer.quote_link_url && <a href={footer.quote_link_url}>{footer.quote_link_label}</a>}
+      </div>
+    </section>
+  )}
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>{footer.legal}</span>
+      <span>{footer.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.url}>{l.label}</a></>)}</span>
+    </div>
+  </footer>
+
+  <script is:inline>
+    document.querySelectorAll('[data-toggle]').forEach(function (b) {
+      var k = b.dataset.toggle, d = document.documentElement;
+      b.setAttribute('aria-pressed', d.classList.contains(k));
+      b.addEventListener('click', function () {
+        var on = d.classList.toggle(k);
+        localStorage.setItem(k, on ? '1' : '0');
+        b.setAttribute('aria-pressed', on);
+      });
+    });
+  </script>
+</body>
+</html>

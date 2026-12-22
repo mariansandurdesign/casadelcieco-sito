@@ -1,0 +1,94 @@
+# Pannello di gestione: https://<dominio>/admin
+backend:
+  name: github
+  repo: mariansandurdesign/casadelcieco-sito   # aggiornare se il repo viene trasferito o rinominato
+  branch: main
+# Con `npm run cms` + `npm run dev` si modifica in locale senza login.
+local_backend: true
+
+# Le modifiche diventano bozze (branch + deploy preview gratuita su Netlify).
+# Solo «Pubblica» fa un merge su main = 1 deploy di produzione (15 crediti sul piano Free).
+publish_mode: editorial_workflow
+
+locale: it
+site_url: https://www.casadelcieco.org
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: pages
+    label: Pagine
+    label_singular: Pagina
+    folder: src/content/pages
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - { label: Titolo, name: title, widget: string }
+      - { label: Sezione, name: section, widget: string, required: false, hint: "Le pagine con la stessa sezione si collegano tra loro nella colonna laterale." }
+      - { label: Ordine nella sezione, name: order, widget: number, required: false, value_type: int }
+      - { label: Introduzione, name: intro, widget: text, required: false }
+      - label: Immagine principale
+        name: hero
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Immagine, name: image, widget: image, required: false }
+          - { label: Testo alternativo, name: alt, widget: string, required: false, hint: "Descrivi l'immagine per chi usa un lettore di schermo." }
+          - { label: Didascalia, name: caption, widget: string, required: false }
+      - label: Documenti da scaricare
+        name: documents
+        widget: list
+        required: false
+        add_to_top: true
+        fields:
+          - { label: Titolo, name: title, widget: string }
+          - { label: File, name: file, widget: file }
+      - { label: Mostra box contatti e visite, name: show_contacts, widget: boolean, default: true, required: false }
+      - { label: Testo, name: body, widget: markdown }
+
+  - name: settings
+    label: Impostazioni sito
+    editor: { preview: false }
+    files:
+      - label: Intestazione e menu
+        name: header
+        file: src/data/header.json
+        fields:
+          - { label: Logo, name: logo, widget: image }
+          - { label: Nome, name: name, widget: string }
+          - { label: Sottotitolo, name: subtitle, widget: string }
+          - label: Voci di menu
+            name: menu
+            widget: list
+            fields:
+              - { label: Etichetta, name: label, widget: string }
+              - { label: Link, name: url, widget: string, hint: "Es. /pratiche-per-laccoglienza oppure https://..." }
+          - { label: Mostra «Dimensione del testo», name: show_text_size, widget: boolean, default: true }
+          - { label: Mostra «Alto contrasto», name: show_contrast, widget: boolean, default: true }
+      - label: Piè di pagina
+        name: footer
+        file: src/data/footer.json
+        fields:
+          - { label: Citazione, name: quote, widget: text, required: false }
+          - { label: Testo del link, name: quote_link_label, widget: string, required: false }
+          - { label: Indirizzo del link, name: quote_link_url, widget: string, required: false }
+          - { label: Dati legali, name: legal, widget: text }
+          - label: Link
+            name: links
+            widget: list
+            fields:
+              - { label: Etichetta, name: label, widget: string }
+              - { label: Link, name: url, widget: string }
+      - label: Contatti e orari
+        name: contacts
+        file: src/data/contacts.json
+        fields:
+          - { label: Titolo URP, name: urp_title, widget: string }
+          - { label: Indirizzo, name: address, widget: string }
+          - { label: Orari, name: hours, widget: string }
+          - { label: Telefono, name: phone, widget: string }
+          - { label: Email, name: email, widget: string, required: false }
+          - { label: Titolo visite, name: visits_title, widget: string }
+          - { label: Testo visite, name: visits_text, widget: text }

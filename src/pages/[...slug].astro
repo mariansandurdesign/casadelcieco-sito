@@ -1,0 +1,114 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import contacts from '../data/contacts.json';
+import { statSync } from 'node:fs';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({
+    // src/content/pages/index.md diventa la home "/"
+    params: { slug: page.id === 'index' ? undefined : page.id },
+    props: { page, all: pages },
+  }));
+}
+
+const { page, all } = Astro.props;
+const d = page.data;
+const { Content, headings } = await render(page);
+const toc = headings.filter((h) => h.depth === 2);
+const urlOf = (id: string) => (id === 'index' ? '/' : `/${id}`);
+const related = d.section
+  ? all
+      .filter((p) => p.data.section === d.section)
+      .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999) || a.data.title.localeCompare(b.data.title))
+  : [];
+// Peso del file letto da public/ durante la build (es. "8,8 MB"); vuoto se il file è un link esterno.
+const sizeOf = (file: string) => {
+  try {
+    const mb = statSync(`public${decodeURI(file)}`).size / 1048576;
+    return mb >= 1 ? `${mb.toLocaleString('it-IT', { maximumFractionDigits: 1 })} MB` : `${Math.max(1, Math.round(mb * 1024))} KB`;
+  } catch { return ''; }
+};
+const docs = (d.documents ?? []).map((doc) => ({ ...doc, ext: doc.file.split('.').pop()?.toUpperCase(), size: sizeOf(doc.file) }));
+const showContacts = d.show_contacts ?? true;
+const hasAside = toc.length > 1 || related.length > 1;
+---
+<Layout title={d.title} description={d.intro}>
+  <main id="contenuto">
+    <section class="wrap narrow page-head">
+      {d.section && <p class="eyebrow"><a href="/">Home</a> · {d.section}</p>}
+      <h1>{d.title}</h1>
+      {d.intro && <p class="lead">{d.intro}</p>}
+    </section>
+
+    {d.hero?.image && (
+      <figure class="wrap hero">
+        <img src={d.hero.image} alt={d.hero.alt ?? ''}>
+        {d.hero.caption && <figcaption>{d.hero.caption}</figcaption>}
+      </figure>
+    )}
+
+    <div class="wrap body-row">
+      {hasAside && (
+        <aside class="side">
+          {toc.length > 1 && (
+            <nav aria-label="In questa pagina">
+              <h2 class="label">In questa pagina</h2>
+              <ol class="toc">
+                {toc.map((h, i) => <li><a href={`#${h.slug}`}>{String(i + 1).padStart(2, '0')} · {h.text}</a></li>)}
+              </ol>
+            </nav>
+          )}
+          {related.length > 1 && (
+            <nav aria-label={d.section}>
+              <h2 class="label">{d.section}</h2>
+              <div class="chips">
+                {related.map((p) => (
+                  <a href={urlOf(p.id)} aria-current={p.id === page.id ? 'page' : undefined}>{p.data.title}</a>
+                ))}
+              </div>
+            </nav>
+          )}
+        </aside>
+      )}
+
+      <div class="content">
+        <div class="prose"><Content /></div>
+
+        {docs.length > 0 && (
+          <section class="block">
+            <h2 class="block-title">Documenti</h2>
+            <ul class="docs">
+              {docs.map((doc) => (
+                <li><a href={doc.file} download>
+                  <span class="doc-name">{doc.title}</span>
+                  <span class="doc-meta">{doc.ext}{doc.size && ` · ${doc.size}`} · Scarica ↓</span>
+                </a></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {showContacts && (
+          <section class="block">
+            <h2 class="block-title">Contatti e visite</h2>
+            <div class="contacts">
+              <div>
+                <h3 class="label">{contacts.urp_title}</h3>
+                <p>{contacts.address}<br>{contacts.hours}<br>
+                  <a href={`tel:${contacts.phone.replace(/\s/g, '')}`}><strong>{contacts.phone}</strong></a>
+                  {contacts.email && <><br><a href={`mailto:${contacts.email}`}>{contacts.email}</a></>}
+                </p>
+              </div>
+              <div>
+                <h3 class="label">{contacts.visits_title}</h3>
+                <p>{contacts.visits_text}</p>
+              </div>
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  </main>
+</Layout>

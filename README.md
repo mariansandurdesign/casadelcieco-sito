@@ -1,0 +1,64 @@
+# Casa del Cieco — sito
+
+Sito statico in [Astro](https://astro.build) con contenuti in Markdown e pannello di gestione [Decap CMS](https://decapcms.org) su `/admin`.
+Nessun database, nessun server: ogni modifica dal pannello è un commit su Git, e l'hosting ricompila il sito in circa un minuto.
+
+## Struttura
+
+```
+src/content/pages/*.md     una pagina = un file (index.md = home). URL = nome del file.
+src/data/header.json       logo, nome, menu, pulsanti accessibilità
+src/data/footer.json       citazione finale, dati legali, link
+src/data/contacts.json     URP, orari, visite (box in fondo alle pagine)
+public/uploads/            immagini e PDF caricati dal pannello
+public/admin/config.yml    campi del pannello (cosa può modificare il cliente)
+public/_redirects          vecchi URL .html -> nuove pagine
+src/layouts/Layout.astro   header, footer, script accessibilità
+src/pages/[...slug].astro  template di pagina
+src/styles/global.css      design "Chiostro" (colori dal logo)
+```
+
+Campi di una pagina (front matter): `title`, `section` (le pagine della stessa sezione si collegano tra loro),
+`order`, `intro`, `hero` (`image`, `alt`, `caption`), `documents` (lista `title` + `file`), `show_contacts`.
+Il corpo è Markdown: `##` = sezione numerata, elenchi, `>` citazione, link, immagini.
+
+## Sviluppo
+
+Serve Node ≥ 22.23.4 (`nvm use` legge `.nvmrc`).
+
+```bash
+npm install
+npm run dev          # sito su http://localhost:4321
+npm run cms          # in un secondo terminale: pannello locale su http://localhost:4321/admin/index.html, «Accedi» senza GitHub
+npm run build        # genera dist/
+```
+
+## Bozze e pubblicazione dal pannello
+
+Online il pannello usa il flusso editoriale (`publish_mode: editorial_workflow`): Bozza → In revisione → Pronta → Pubblica.
+Solo «Pubblica» aggiorna `main` e quindi il sito. In locale (`npm run cms`) invece si salva direttamente sui file.
+
+## Pubblicazione sul dominio del cliente (consigliato: Netlify)
+
+1. **Repo**: crea il repository su GitHub e fai push. Il nome deve coincidere con `backend.repo` in `public/admin/config.yml` (ora `mariansandurdesign/casadelcieco-sito`).
+2. **Hosting**: su Netlify → *Add new site* → *Import from Git* → scegli il repo. Build command `npm run build`, publish directory `dist` (Netlify li rileva da solo). Imposta la variabile `NODE_VERSION=24`.
+3. **Dominio**: Netlify → *Domain management* → *Add domain* → `www.casadelcieco.org` (e `casadelcieco.org`).
+   Poi, dal registrar/DNS del cliente:
+   - `www` → record **CNAME** verso `<nome-sito>.netlify.app`
+   - dominio nudo `casadelcieco.org` → record **A** verso l'IP del load balancer indicato da Netlify (oppure ALIAS/ANAME se il DNS lo supporta)
+   - **non toccare i record MX/TXT** della posta (PEC ed email continuano a funzionare).
+   L'HTTPS (Let's Encrypt) si attiva da solo dopo la propagazione DNS (da pochi minuti a qualche ora).
+4. **Login del pannello**: Netlify → *Site configuration* → *Access & security* → *OAuth* → installa il provider **GitHub**
+   (serve un'OAuth App creata su GitHub con callback `https://api.netlify.com/auth/done`).
+   Ogni redattore accede a `https://www.casadelcieco.org/admin` con un account GitHub che abbia accesso in scrittura al repo.
+
+Consiglio: prima pubblica su `nuovo.casadelcieco.org` (un CNAME in più), fai approvare il cliente, poi sposta `www`.
+
+### Alternative
+- **Cloudflare Pages / Vercel**: stessa procedura per build e dominio; per il login GitHub del pannello serve però un piccolo servizio OAuth esterno (es. un Cloudflare Worker), perché quello integrato è solo di Netlify.
+- **Hosting attuale del cliente (FTP/cPanel)**: `npm run build` e carica il contenuto di `dist/` nella root. Funziona, ma il pannello non ripubblica da solo: serve una GitHub Action che dopo ogni commit compili e carichi via FTP.
+
+## Da completare
+- Migrare le altre pagine del vecchio sito in `src/content/pages/` e aggiungere i redirect in `public/_redirects`.
+- Caricare le foto reali (campo *Immagine principale*: ricordare il testo alternativo).
+- Link di footer (Note legali, Cookie policy, Dichiarazione di accessibilità) in `src/data/footer.json`.

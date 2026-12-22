@@ -1,0 +1,9 @@
+# Vecchi indirizzi del sito Joomla -> nuove pagine (Netlify e Cloudflare Pages leggono questo file).
+# Aggiungere una riga per ogni pagina migrata, così link e risultati Google esistenti non si rompono.
+/home.html                                                  /                            301
+/index.php                                                  /                            301
+/posti-accreditati.html                                     /pratiche-per-laccoglienza   301
+/pratiche-per-laccoglienza.html                             /pratiche-per-laccoglienza   301
+/assistenza-alla-persona/servizio-medico-accoglienza.html   /servizio-medico             301
+/posti-accreditati/329.html                                 /urp                         301
+/bilancio-sociale.html                                      /bilancio-sociale            301
