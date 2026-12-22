@@ -61,7 +61,7 @@ const hasAside = toc.length > 1 || related.length > 1;
             </nav>
           )}
           {related.length > 1 && (
-            <nav aria-label={d.section}>
+            <nav aria-label={d.section} class="related">
               <h2 class="label">{d.section}</h2>
               <div class="chips">
                 {related.map((p) => (
