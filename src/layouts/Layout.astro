@@ -19,6 +19,7 @@ const isCurrent = (url: string) => (url.replace(/\/$/, '') || '/') === path;
   {description && <meta name="description" content={description}>}
   <link rel="icon" href={header.logo}>
   <script is:inline>
+    document.documentElement.classList.add('js'); // senza JavaScript il menu resta sempre aperto
     // Applica subito le preferenze salvate, per evitare il lampeggio.
     ['big', 'hc'].forEach(function (k) { if (localStorage.getItem(k) === '1') document.documentElement.classList.add(k); });
   </script>
@@ -31,11 +32,6 @@ const isCurrent = (url: string) => (url.replace(/\/$/, '') || '/') === path;
         <img src={header.logo} alt="" width="60" height="57">
         <span>{header.name}<small>{header.subtitle}</small></span>
       </a>
-      <nav aria-label="Principale" class="main-nav">
-        {header.menu.map((m) => (
-          <a href={m.url} aria-current={isCurrent(m.url) ? 'page' : m.label === section ? 'true' : undefined}>{m.label}</a>
-        ))}
-      </nav>
       <div class="a11y-tools">
         {header.show_text_size && <button type="button" class="round" data-toggle="big" aria-label="Testo più grande">Aa</button>}
         {header.show_contrast && (
@@ -43,7 +39,16 @@ const isCurrent = (url: string) => (url.replace(/\/$/, '') || '/') === path;
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"></path></svg>
           </button>
         )}
+        <button type="button" class="round menu-btn" aria-expanded="false" aria-controls="menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path class="open" d="M4 7h16M4 12h16M4 17h16"></path><path class="close" d="M6 6l12 12M18 6L6 18"></path></svg>
+          Menu
+        </button>
       </div>
+      <nav aria-label="Principale" class="main-nav" id="menu">
+        {header.menu.map((m) => (
+          <a href={m.url} aria-current={isCurrent(m.url) ? 'page' : m.label === section ? 'true' : undefined}>{m.label}</a>
+        ))}
+      </nav>
     </div>
   </header>
 
@@ -65,6 +70,14 @@ const isCurrent = (url: string) => (url.replace(/\/$/, '') || '/') === path;
   </footer>
 
   <script is:inline>
+    (function () {
+      var b = document.querySelector('.menu-btn');
+      function set(open) { b.setAttribute('aria-expanded', open); }
+      b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); }
+      });
+    })();
     document.querySelectorAll('[data-toggle]').forEach(function (b) {
       var k = b.dataset.toggle, d = document.documentElement;
       b.setAttribute('aria-pressed', d.classList.contains(k));
